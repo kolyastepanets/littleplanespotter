@@ -1,0 +1,12 @@
+aeroapi_key.txt
+family_token.txt
+.cache/
+tmp/
+__pycache__/
+*.o
+dump1090-11.1/public_html/data/
+dump1090-11.1/dump1090
+dump1090-11.1/view1090
+deploy/receiver.env
+PI_DEPLOY.md
+.DS_Store

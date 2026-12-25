@@ -1,0 +1,22 @@
+[Unit]
+Description=FlightRadar dump1090-fa (ADS-B decoder)
+After=network.target
+
+[Service]
+User=flightradar
+Group=flightradar
+SupplementaryGroups=plugdev
+EnvironmentFile=/etc/flightradar/receiver.env
+RuntimeDirectory=flightradar
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ExecStart=/home/flightradar/flight_radar/dump1090-11.1/dump1090 --device-type rtlsdr --quiet --write-json /run/flightradar --json-location-accuracy 0 --net --net-bind-address 127.0.0.1 --lat ${RECEIVER_LAT} --lon ${RECEIVER_LON}
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

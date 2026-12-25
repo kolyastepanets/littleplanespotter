@@ -1,0 +1,21 @@
+[Unit]
+Description=FlightRadar web (serve.py)
+After=network.target flightradar-dump1090.service
+Wants=flightradar-dump1090.service
+
+[Service]
+User=flightradar
+Group=flightradar
+WorkingDirectory=/home/flightradar/flight_radar
+Environment=FR_DATA_DIR=/run/flightradar FR_HOST=127.0.0.1 FR_PORT=9090 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -B /home/flightradar/flight_radar/serve.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/flightradar/flight_radar/.cache
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
